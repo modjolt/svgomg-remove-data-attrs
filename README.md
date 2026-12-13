@@ -8,17 +8,26 @@ A **Remove data-\* attributes** switch in [SVGOMG](https://github.com/jakearchib
 
 ## Try this mod
 
-Paste this into Claude Code on your Mac:
+**Where it works** (ModJolt 0.4.0-rc.1, adding this mod as someone else's code):
+
+| System | This mod | How we know |
+|---|---|---|
+| macOS (Apple silicon) | Not supported in 0.4.0-rc.1 | Its checks drive a browser, and on macOS ModJolt starts no browser for someone else's code. After your approval the import stops with the reason; `modjolt abort` leaves the mod out. |
+| Linux | Not yet verified | This mod's checks have not been run on Linux yet. |
+
+Build notes: Node.js 22. Builds the app before its checks.
+
+For Linux: paste this into Claude Code on a Linux machine. This mod is not yet verified on Linux; browser checks of someone else's mods are verified there only in the maintainers' virtual machines, never on real hardware. On a Mac it stops after your approval (see above).
 
 ```text
-Give me jakearchibald/svgomg with this exact mod: https://github.com/modjolt/svgomg-remove-data-attrs/tree/ddea494a202b79a7ae0f69c89d8aca98724c0ca3/remove-data-attrs and nothing else. If ModJolt is not installed, get it only from its official release https://github.com/modjolt/modjolt/releases/tag/v0.3.0-rc.23 and, before installing, verify the release and asset attestations with gh and check that the archive's SHA-256 is d61b5f0a4ea73868d3a0e43f57cf1e1f7023357aa31bf9c51152476cabd07a4c. Use a fresh copy of the SVGOMG version the mod names. Show me what the mods change and stop for my own approval before any third-party code runs. Then open the working app. Stop if any verification fails.
+Give me jakearchibald/svgomg with this exact mod: https://github.com/modjolt/svgomg-remove-data-attrs/tree/ddea494a202b79a7ae0f69c89d8aca98724c0ca3/remove-data-attrs and nothing else. If ModJolt is not installed, get it only from its official release https://github.com/modjolt/modjolt/releases/tag/v0.4.0-rc.1 and, before installing, verify the release and asset attestations with gh and check that the archive's SHA-256 is ce634a1ccf8fe24f611f7719ccd7f0e2aaa92688e7106f193592376042c61cb3. Use a fresh copy of the SVGOMG version the mod names. Show me what the mods change and stop for my own approval before any third-party code runs. Then open the working app. Stop if any verification fails.
 ```
 
 This link is pinned to one exact version (commit `ddea494a202b79a7ae0f69c89d8aca98724c0ca3`); this page can change, the pinned files can't.
 
 **Before you paste it:**
 - Check that the ModJolt link in it really is `github.com/modjolt/modjolt`. An attestation shows the file came from that release; it doesn't make the code safe.
-- It needs Claude Code on an Apple-silicon Mac, Node.js 22, git, the GitHub CLI (`gh`) signed in to any GitHub account (to verify the release), Google Chrome and a few GB free ([full list](https://github.com/modjolt/modjolt/blob/main/docs/QUICKSTART.md)).
+- It needs Claude Code on macOS (Apple silicon) or Linux ([see PLATFORMS](https://github.com/modjolt/modjolt/blob/main/docs/PLATFORMS.md)), Node.js 22, git, the GitHub CLI (`gh`) signed in to any GitHub account (to verify the release), on Linux also bubblewrap and Chromium from the distribution (not a snap), and a few GB free ([full list](https://github.com/modjolt/modjolt/blob/main/docs/QUICKSTART.md)).
 - Use a test setup: the customised app runs with your own rights, and undo restores code, not data.
 
 **What it does and doesn't do:** Off by default, so normal output is byte-identical to stock (checked on four files, including the app's Demo); remembered like the other switches. When on, every attribute whose name starts with `data-` is removed by a small custom SVGO plugin; `data:` image URIs, titles and text that mention data-name, and `aria-*` attributes are kept, and the image renders pixel-identical. It removes all `data-*` attributes, with no way to keep some: if CSS or script inside the SVG relies on them, leave it off. The service-worker cache name changes, so a browser that used stock SVGOMG at the same address shows the switch from the second load. Verified on main at f925656 only. It changes your own local copy of SVGOMG, not svgomg.net. It answers [svgomg#154](https://github.com/jakearchibald/svgomg/issues/154).
