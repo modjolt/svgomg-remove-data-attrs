@@ -1,0 +1,72 @@
+diff --git a/src/config.json b/src/config.json
+index 894b6baa23a4624c7b32358af824461b97ef1288..a12b258b01a6156284d516c7993c93b0d54052c3 100644
+--- a/src/config.json
++++ b/src/config.json
+@@ -30,6 +30,11 @@
+       "name": "Remove editor data",
+       "enabledByDefault": true
+     },
++    {
++      "id": "removeDataAttrs",
++      "name": "Remove data-* attributes",
++      "enabledByDefault": false
++    },
+     {
+       "id": "cleanupAttrs",
+       "name": "Clean up attribute whitespace",
+diff --git a/src/js/svgo-worker/index.js b/src/js/svgo-worker/index.js
+index 55e240db24cb6ae2f726926f9264fd9710772832..8c926dc488c35df84a472dda2f7df8e36e3c7fe2 100644
+--- a/src/js/svgo-worker/index.js
++++ b/src/js/svgo-worker/index.js
+@@ -33,6 +33,25 @@ const createDimensionsExtractor = () => {
+   return [dimensions, plugin];
+ };
+ 
++// Plugins offered in the settings that SVGO does not ship
++const customPlugins = {
++  // e.g. data-name="Layer 6" from Illustrator exports
++  removeDataAttrs: {
++    name: 'removeDataAttrs',
++    fn() {
++      return {
++        element: {
++          enter({ attributes }) {
++            for (const name of Object.keys(attributes)) {
++              if (name.startsWith('data-')) delete attributes[name];
++            }
++          },
++        },
++      };
++    },
++  },
++};
++
+ function compress(svgInput, settings) {
+   // setup plugin list
+   const floatPrecision = Number(settings.floatPrecision);
+@@ -42,6 +61,11 @@ function compress(svgInput, settings) {
+   for (const [name, enabled] of Object.entries(settings.plugins)) {
+     if (!enabled) continue;
+ 
++    if (customPlugins[name]) {
++      plugins.push(customPlugins[name]);
++      continue;
++    }
++
+     const plugin = {
+       name,
+       params: {},
+diff --git a/src/js/sw/index.js b/src/js/sw/index.js
+index a8c3d5e9a2f2123033591dc8b38bbd08f84afb53..2f8f227f575ff31218ce1091beaa8cc621b30119 100644
+--- a/src/js/sw/index.js
++++ b/src/js/sw/index.js
+@@ -4,7 +4,8 @@ import { idbKeyval as storage } from '../utils/storage.js';
+ 
+ const version = SVGOMG_VERSION;
+ const cachePrefix = 'svgomg-';
+-const staticCacheName = `${cachePrefix}static-${version}`;
++// '-data-attrs': this build differs from stock at the same version, so it must not share its cache
++const staticCacheName = `${cachePrefix}static-${version}-data-attrs`;
+ const fontCacheName = `${cachePrefix}fonts`;
+ const expectedCaches = new Set([staticCacheName, fontCacheName]);
+ 

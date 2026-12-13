@@ -1,0 +1,60 @@
+{
+  "apexMod": 2,
+  "minEngine": "0.1.0",
+  "madeWith": "0.3.0-rc.23",
+  "id": "remove-data-attrs",
+  "title": "Strip data-* attributes (like Illustrator's data-name) in SVGOMG with one switch",
+  "author": "ModJolt",
+  "app": "jakearchibald/svgomg",
+  "upstream": "https://github.com/jakearchibald/svgomg.git",
+  "base": {
+    "ref": "f925656d40a5",
+    "sha": "f925656d40a507c512bf95ee14ad16445a4ad3ed"
+  },
+  "requires": [],
+  "checks": [
+    {
+      "name": "data-attrs-removed",
+      "run": "node \"$MODJOLT_CHECKS/data-attrs.mjs\" removed"
+    },
+    {
+      "name": "default-output-unchanged",
+      "run": "node \"$MODJOLT_CHECKS/data-attrs.mjs\" unchanged"
+    }
+  ],
+  "files": [
+    "src/config.json",
+    "src/js/svgo-worker/index.js",
+    "src/js/sw/index.js"
+  ],
+  "guards": [
+    "default-output-unchanged"
+  ],
+  "evidence": {
+    "state": "verified",
+    "proven": [
+      "data-attrs-removed"
+    ],
+    "guards": [
+      "default-output-unchanged"
+    ],
+    "on": {
+      "version": "f925656d40a5",
+      "commit": "f925656d40a507c512bf95ee14ad16445a4ad3ed",
+      "os": "darwin-arm64",
+      "node": "22.22.1",
+      "date": "2026-12-12"
+    }
+  },
+  "setup": {
+    "install": "npm ci",
+    "test": "node_modules/.bin/xo; x=$?; node_modules/.bin/stylelint src/css/ --rd --risd; y=$?; node_modules/.bin/gulp clean-build; z=$?; [ $x -eq 0 ] && [ $y -eq 0 ] && [ $z -eq 0 ]",
+    "hints": [
+      "package.json has a build script (gulp clean-build). If the app must be built before it runs: modjolt config build \"npm run build\"",
+      "the test script chains several suites with &&; a failure in the first hides the rest. Consider: modjolt config test \"<suite one>; <suite two>\""
+    ],
+    "run": "cd {copy} && node_modules/.bin/gulp clean-build && node_modules/.bin/sirv build --host 127.0.0.1 --port 3541",
+    "build": "node_modules/.bin/gulp clean-build && rm -rf \"$MODJOLT_BUILD/app\" && cp -R build \"$MODJOLT_BUILD/app\""
+  },
+  "hash": "f2e2a198119eed7e9dbc413e17e99d840c7e42d2e6267f2f7ef9186a88a04a27"
+}
