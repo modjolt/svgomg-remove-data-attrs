@@ -5,7 +5,7 @@
 
 **Official ModJolt mod.** Not endorsed by the SVGOMG project.
 
-**On a Mac this is not a native app.** The app runs inside ModJolt's Linux VM. It also runs on Linux. The checks ran in a Debian virtual machine, not on hardware.
+**Runs on macOS.** Its checks need a browser, so they do not run on a Mac: ModJolt adds the mod and marks it NOT CHECKED ON THIS MAC. It also runs on Linux. The checks ran in a Debian virtual machine, not on hardware.
 
 ![SVGOMG Markup tab with the new Remove data-* attributes switch on and no data attributes left in the output](images/markup-after.png)
 
@@ -39,8 +39,8 @@ Off by default, so normal output is byte-identical to stock (checked on four fil
 
 | | Application runtime | Check record |
 |---|---|---|
-| macOS | Not a native Mac app. On a Mac the app runs inside ModJolt's Linux VM. | 2026-12-13, in that VM, with ModJolt 0.4.0-rc.3. Code: SVGOMG main@f925656, mod tree `ddea494a202b79a7ae0f69c89d8aca98724c0ca3`. Evidence: `remove-data-attrs/images/markup-after.png` in that tree. Checks: `data-attrs-removed` and `default-output-unchanged`. |
-| Linux | The app runs on Linux. | Debian 13 virtual machine, not hardware. Date not recorded. Code: SVGOMG main@f925656, mod tree `ddea494a202b79a7ae0f69c89d8aca98724c0ca3`. |
+| macOS | Native. Installed, built and the feature tried on a Mac, 2026-12-15, with ModJolt 0.4.0-rc.6. | Its checks need a browser and do not run on a Mac when you add the mod. See Linux. |
+| Linux | The app runs on Linux. | Debian 13 virtual machine, not hardware. Date not recorded. Code: SVGOMG main@f925656, mod tree `ddea494a202b79a7ae0f69c89d8aca98724c0ca3`. Evidence: `remove-data-attrs/images/markup-after.png` in that tree. Checks: `data-attrs-removed` and `default-output-unchanged`. |
 
 Checked with Node.js 22. Builds the app before its checks.
 
