@@ -11,6 +11,8 @@
 
 A **Remove data-\* attributes** switch in [SVGOMG](https://github.com/jakearchibald/svgomg)'s Features list strips the `data-name="Layer 6"` clutter that Illustrator and Figma write into every SVG. Verified on SVGOMG `main` at **f925656** (SVGO 4; the newest release tag, v1.16.0, is from 2022).
 
+**Asked for in** [svgomg #154](https://github.com/jakearchibald/svgomg/issues/154) ([our answer](https://github.com/jakearchibald/svgomg/issues/154#issuecomment-7655422070)).
+
 ## Install
 
 **1.** Once, in Claude Code:
