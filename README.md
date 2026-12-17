@@ -5,8 +5,6 @@
 
 **Official ModJolt mod.** Not endorsed by the SVGOMG project.
 
-**Runs on macOS.** Its checks need a browser, so they do not run on a Mac: ModJolt adds the mod and marks it NOT CHECKED ON THIS MAC. It also runs on Linux. Checked on Debian, in a virtual machine.
-
 ![SVGOMG Markup tab with the new Remove data-* attributes switch on and no data attributes left in the output](images/markup-after.png)
 
 A **Remove data-\* attributes** switch in [SVGOMG](https://github.com/jakearchibald/svgomg)'s Features list strips the `data-name="Layer 6"` clutter that Illustrator and Figma write into every SVG. Verified on SVGOMG `main` at **f925656** (SVGO 4; the newest release tag, v1.16.0, is from 2022).
@@ -14,6 +12,8 @@ A **Remove data-\* attributes** switch in [SVGOMG](https://github.com/jakearchib
 **Asked for in** [svgomg #154](https://github.com/jakearchibald/svgomg/issues/154) ([our answer](https://github.com/jakearchibald/svgomg/issues/154#issuecomment-7655422070)).
 
 ## Install
+
+**Runs on macOS.** Its checks need a browser, so they do not run on a Mac: ModJolt adds the mod and marks it NOT CHECKED ON THIS MAC. It also runs on Linux. Checked on Debian, in a virtual machine.
 
 **1.** Once, in Claude Code:
 
